@@ -21,7 +21,7 @@ public class CameraMovement : MonoBehaviour
         float mouseY = Input.GetAxis("Mouse Y") * mouseSens * Time.deltaTime;
 
         yRotation -= mouseY;
-        if(yRotation >= 89)
+        if (yRotation >= 89)
         {
             yRotation = 89;
         }

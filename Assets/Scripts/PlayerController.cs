@@ -14,10 +14,6 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
     private Vector3 velocity;
 
-    private float xRotation = 0f;
-    private float mouseX;
-    private float mouseY;
-
     private Vector3 move;
     private float x;
     private float y;
@@ -25,6 +21,10 @@ public class PlayerController : MonoBehaviour
     private bool isRunning;
     private float currentSpeed;
     
+    //private float xRotation = 0f;
+    //private float mouseX;
+    //private float mouseY;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -32,10 +32,10 @@ public class PlayerController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
 
-        if(playerCamera == null)
+        if (playerCamera == null)
         {
             playerCamera = Camera.main?.transform;
-            if(playerCamera == null)
+            if (playerCamera == null)
             {
                 Debug.LogError("no camera assigned");
             }
