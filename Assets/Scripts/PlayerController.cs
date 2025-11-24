@@ -5,6 +5,8 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     public float walkSpeed = 5f;
+    private float sprintSpeed;
+    public float gravity = -9.81f;
 
     public float mouseSens = 2f;
     public Transform playerCamera;
@@ -20,6 +22,7 @@ public class PlayerController : MonoBehaviour
     private float x;
     private float y;
     private float z;
+    private bool isRunning;
     private float currentSpeed;
     
     // Start is called before the first frame update
@@ -37,6 +40,8 @@ public class PlayerController : MonoBehaviour
                 Debug.LogError("no camera assigned");
             }
         }
+
+        sprintSpeed = walkSpeed * 1.67f;
     }
 
     // Update is called once per frame
@@ -44,6 +49,7 @@ public class PlayerController : MonoBehaviour
     {
         //HandleMouseLook();
         HandleMovement();
+        HandleGravity();
 
         controller.Move(move * Time.deltaTime);
 
@@ -58,10 +64,16 @@ public class PlayerController : MonoBehaviour
         x = Input.GetAxis("Horizontal");
         z = Input.GetAxis("Vertical");
 
-        currentSpeed = walkSpeed;
+        isRunning = Input.GetKey(KeyCode.LeftShift);
+        currentSpeed = isRunning ? sprintSpeed : walkSpeed;
 
         move = transform.right * x + transform.forward * z;
         move = Vector3.ClampMagnitude(move, 1f) * currentSpeed;
         move.y = velocity.y;
+    }
+
+    void HandleGravity()
+    {
+        velocity.y += gravity * Time.deltaTime;
     }
 }
