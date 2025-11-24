@@ -29,7 +29,7 @@ public class SceneManager : MonoBehaviour
     public void PlayGame()
     {
         // Load the gameplay scene (make sure the name matches exactly)
-        SceneManager.LoadScene("GameScene");
+        LoadScene("GameScene");
     }
 
     private static void LoadScene(string v)
@@ -63,8 +63,8 @@ public class SceneManager : MonoBehaviour
     }
     public void LoadMainMenu()
     {
-        Time.timeScale = 1f; 
-        SceneManager.LoadScene("MainMenu");
+        Time.timeScale = 1f;
+        LoadScene("MainMenu");
     }
 
 }
